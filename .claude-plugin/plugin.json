@@ -1,0 +1,20 @@
+{
+  "name": "cli-mate",
+  "version": "0.9.0",
+  "description": "Bring your colleagues with you :)) A pixel-art office beside your chat: a crew of fifteen runs your session, every subagent gets a desk, and a live log says in plain words what is happening and roughly when it will be done.",
+  "author": {
+    "name": "Luna Shirley",
+    "url": "https://github.com/lunashirley"
+  },
+  "types": "./types/index.d.ts",
+  "metadata": {
+    "authors": [
+      {
+        "name": "Luna Shirley",
+        "url": "https://github.com/lunashirley"
+      }
+    ]
+  },
+  "license": "MIT",
+  "repository": "https://github.com/lunashirley/cli-mate"
+}

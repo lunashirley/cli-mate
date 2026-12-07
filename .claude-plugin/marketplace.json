@@ -1,0 +1,13 @@
+{
+  "name": "luna-mods",
+  "description": "Claude Code mods by Luna Shirley.",
+  "owner": {
+    "name": "Luna Shirley"
+  },
+  "plugins": [
+    {
+      "name": "cli-mate",
+      "source": "./"
+    }
+  ]
+}
