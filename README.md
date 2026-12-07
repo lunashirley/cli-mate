@@ -6,15 +6,39 @@ Who sits at the main desk changes every session, drawn from a crew of fifteen (A
 
 ## What you get
 
-- **The office.** Your persona and every subagent at a desk, and you can tell what they are doing from across the room: code scrolling while they write, a magnifier sweeping while they search, a globe while they browse, a bar chart for data lookups, test dots going green, envelopes floating off when they message, a paper plane to the door when they hand work out. A long think gets a thought cloud; a question or a permission prompt gets a raised hand and a "!" bubble until you answer. When something fails, the screen flashes red and smoke puffs up. Every file changed adds a sheet to the paper stack on the desk.
-- **The room.** Quiet-zone desks on grey carpet behind white planters, oak panelling under a terracotta ceiling, and a lounge with a cream sofa. The plaque on the wall carries a logo, and it can carry yours (`/office sign`, below). The whiteboard shows the task list as it goes, sparkles when a step is done, and draws what the session is about: a flowchart for code, a map for web research, a chart for data, a page for writing, speech bubbles for a chat. The window follows your clock, from dawn to a starry night. When the conversation gets compacted, your persona walks over and wipes the board.
-- **What each one is up to.** Under every name, a short note in plain words: "Editing hud.ts, file 3 this turn", "Reading register.tsx, 6 looked at so far", "Tests failing (2 failed, 12 passed), working out a fix". When calls run side by side, the desk shows the one still running. Three failures of the same thing in a row turn it amber, as it may be stuck.
-- **Progress with an ETA.** The header shows the task list Claude is working through, how long each finished step took, and a live clock on the current one. The time left knows that building takes longer than checking, learns how long your steps usually take, and shows a range when it can't be sure ("4-9 MIN LEFT").
-- **Session log.** What happened, newest first and in plain sentences: "Edited office.ts", "Read 6 files: a.ts, b.ts…", "Ran the plugin tests: 14 passed", "Tests pass again (after 2 failed runs)", "Done in 5m 12s, 23 actions, 3 files changed". Failures show red, anything that waited on you amber. Filter by All, Changes, Commands, Agents or Issues; the latest 12 lines show, "Show all" opens up the rest.
-- **Context and allowance.** How full the session is and roughly how many messages fit before a fresh one; your 5-hour and weekly use, when each resets, and where you land at reset if you keep going like this. Hover the context gauge to see what fills it. Its marks sit at your fresh-session line (yellow, 50% unless you move it) and at 75% (red).
-- **The coffee mug.** It drains as the context window fills. Past the fresh-session line the header recommends a fresh session and your persona starts yawning (fair, honestly).
-- **Sofa breaks.** Between turns your persona sits down on the sofa, and after a while someone from the crew drops by, heading out again when the work starts.
-- **Open a subagent.** `Open <agent>` under the crew rows puts that subagent's transcript in the main view; `Back to <persona>` brings you home.
+The pane, top to bottom. The pictures are drawn by the mod's own code with made-up data.
+
+### Progress with an ETA
+
+<img src="docs/header.png" width="460" alt="The header: Amara writing, a four-step task list with step times, a progress bar and 5-10 MIN LEFT">
+
+The task list Claude is working through, how long each finished step took, and a live clock on the current one. The time left knows that building takes longer than checking, learns how long your steps usually take, and shows a range when it can't be sure.
+
+### Context and allowance
+
+<img src="docs/vitals.png" width="460" alt="Context at 42% with marks at 50% and 75%, and the 5-hour and weekly allowance with messages left and reset times">
+
+How full the session is and roughly how many messages fit before a fresh one; your 5-hour and weekly use, when each resets, and the shaded part where you land at reset if you keep going like this. Hover the context gauge to see what fills it. Its marks sit at your fresh-session line (yellow, 50% unless you move it) and at 75% (red). Switch either panel off with `/office features`.
+
+### The office
+
+<img src="docs/office.png" width="460" alt="The pixel office: Amara and Kenji at desks in the front row, Petra testing at the back, a whiteboard flowchart, a window and the plaque reading YOUR LOGO">
+
+Your persona and every subagent at a desk, and you can tell what they are doing from across the room: code scrolling while they write, a magnifier sweeping while they search, a globe while they browse, a bar chart for data lookups, test dots going green, envelopes floating off when they message, a paper plane to the door when they hand work out. A long think gets a thought cloud; a question or a permission prompt gets a raised hand and a "!" bubble until you answer. When something fails, the screen flashes red and smoke puffs up. Every file changed adds a sheet to the paper stack on the desk.
+
+The whiteboard shows the task list as it goes, sparkles when a step is done, and draws what the session is about: a flowchart for code, a map for web research, a chart for data, a page for writing, speech bubbles for a chat. The window follows your clock, from dawn to a starry night. The plaque carries a logo, and `/office sign` puts yours there. The coffee mug drains as the context fills; past the fresh-session line your persona starts yawning (fair, honestly). When the conversation gets compacted, they walk over and wipe the board, and between turns they sit down on the sofa, where someone from the crew drops by.
+
+### The crew
+
+<img src="docs/crew.png" width="460" alt="Crew rows: Amara editing office.ts, Kenji searching, Petra running the plugin tests, each with a timer">
+
+Under every name, a short note in plain words and how long they have been at it. When calls run side by side, the row shows the one still running. Three failures of the same thing in a row turn it amber, as it may be stuck. `Open <agent>` under the rows puts that subagent's transcript in the main view; `Back to <persona>` brings you home.
+
+### Session log
+
+<img src="docs/log.png" width="460" alt="The session log: a prompt, files read, subagents arriving and leaving, a failed test run, a permission ask and the tests passing again">
+
+What happened, newest first and in plain sentences. Failures show red, anything that waited on you amber, and a fix after failures says so. Filter by All, Changes, Commands, Agents or Issues; the latest 12 lines show, "Show all" opens up the rest.
 
 The office shows your current session only. The desktop app and VS Code draw it in full; a plain terminal gets a text version.
 
@@ -62,6 +86,7 @@ Built as a Claude Code mod (function hooks, TypeScript). It started out inspired
 | `hooks/plan.ts` | Reads the task list off the tools that keep it; step kinds, times, the learned pace and the ETA range |
 | `skills/cli-mate/SKILL.md` | The `/cli-mate` guide; hidden from Claude unless called |
 | `types/index.d.ts` | The shape of the state the mod keeps per session |
+| `docs/render.ts` | Draws the README's pictures with the mod's own code (`bun docs/render.ts`; needs Edge or Chrome) |
 | `tests/office.test.tsx` | Tests: sprites, task list, a turn at the desk, a subagent's visit, the crew, calls side by side, permission asks |
 | `tests/log.test.tsx` | Tests: log folding, wording and filters, step changes and the ETA, the mug threshold, a logged session, opening an agent |
 | `tests/persona.test.tsx` | Tests: the random draw over all fifteen, a new face each session, pinning with `/office persona` |

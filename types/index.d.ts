@@ -141,10 +141,6 @@ export type Reading = { percent: number; tokens: number; window: number }
 // end of each recent message, for the messages-left estimate.
 export type Allowance = { kind: string; used: number; resetsAt: number; ends: number[] }
 
-// When a reading last jumped (5 points or more, a reset included) and when it
-// last crossed its line ($.clock.now() ms, 0 never): the flicker and the colour
-// split play once from these. Keyed 'context', 'five_hour', 'seven_day'.
-
 
 // What a log line is about; the filters pick by it.
 export type LogKind = 'prompt' | 'turn' | 'step' | 'agent' | 'change' | 'command' | 'read' | 'ask' | 'other'
