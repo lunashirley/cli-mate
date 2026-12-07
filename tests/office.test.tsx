@@ -22,6 +22,7 @@ const BAND = {
   component: 'AbovePrompt',
   props: {
     hasSurvey: false,
+    isCollapsed: false,
     isWorking: true,
     maxRows: 10,
     bodyColumns: 60,
@@ -120,7 +121,7 @@ test('a subagent gets a desk while it works, then heads out into the finished li
   on('command.register', () => ({ value: { command: 'office' } }))
   on('ui.open', () => ({ value: { isPlaced: true } }))
   on('session.start', (_, e) => ({ cwd: e.cwd }))
-  on('agent.list', () => ({ value: [{ id: 'a1', type: 'Explore', description: 'Find the auth code', status: 'running' }] }))
+  on('agent.list', () => ({ value: [{ id: 'a1', type: 'Explore', description: 'Find the auth code', status: 'running' } as never] }))
   on('turn.start', (_, e) => ({ turnId: e.turnId }))
   on('turn.complete', () => ({ text: '' }))
   on('tool.call', () => ({ result: {} }))

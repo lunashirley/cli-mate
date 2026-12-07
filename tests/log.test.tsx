@@ -156,7 +156,7 @@ test('the pane logs a session, filters it, and leaves the office alone', async (
   on('command.register', () => ({ value: { command: 'office' } }))
   on('ui.open', () => ({ value: { isPlaced: true } }))
   on('session.start', (_, e) => ({ cwd: e.cwd }))
-  on('agent.list', () => ({ value: [{ id: 'a1', type: 'Explore', description: 'Find the auth code', status: 'running' }] }))
+  on('agent.list', () => ({ value: [{ id: 'a1', type: 'Explore', description: 'Find the auth code', status: 'running' } as never] }))
   on('turn.start', (_, e) => ({ turnId: e.turnId }))
   on('turn.complete', () => ({ text: '' }))
   on('tool.call', (_, e) => (e.tool === 'Bash' ? { isError: true, result: 'exit 1', text: 'exit 1' } : { result: {} }))
@@ -270,7 +270,7 @@ test('a subagent row opens its transcript, and the pane leads back', async ($, o
   on('command.register', () => ({ value: { command: 'office' } }))
   on('ui.open', () => ({ value: { isPlaced: true } }))
   on('session.start', (_, e) => ({ cwd: e.cwd }))
-  on('agent.list', () => ({ value: [{ id: 'a1', type: 'Explore', description: 'Find the auth code', status: 'running' }] }))
+  on('agent.list', () => ({ value: [{ id: 'a1', type: 'Explore', description: 'Find the auth code', status: 'running' } as never] }))
   on('turn.start', (_, e) => ({ turnId: e.turnId }))
   const views: unknown[] = []
   on('ui.view', (_, e) => {
