@@ -1,0 +1,25 @@
+# CLI Mate
+
+> CLI Mate is a free, open-source (MIT) Claude Code plugin that draws a live pixel-art office in a pane beside the chat. A persona from a crew of fifteen runs the session at the main desk, each subagent walks in and takes a desk, and a header, crew rows and a plain-language session log show the task list with an ETA, context fill, 5-hour and weekly allowance use, permission asks and failures. It never calls Claude and makes no network requests.
+
+Key facts:
+
+- Install: `claude plugin marketplace add lunashirley/cli-mate`, then `claude plugin install cli-mate@luna-mods` (or the same as `/plugin` commands in a session, or Plugins in the Claude desktop app).
+- Surfaces: the Claude desktop app and VS Code draw the full pixel office; a plain terminal gets a text version and a one-line task list above the prompt.
+- Commands: `/office` (show or hide), `/office persona <name|random>`, `/office sign <image|words|default>`, `/office features [context|allowance|sofa on|off]`, `/office features line <60%|400k|default>`, `/cli-mate` (a guide).
+- The ETA reads the task list from Claude Code's task tools (TodoWrite, the Task tools, update_plan, wrap_up) and learns how long each kind of step usually takes.
+- Context gauge marks: the fresh-session line (50% by default, movable) and 75%. Allowance shows messages left and reset times.
+- Privacy: reads only what Claude Code reports to plugins; keeps switches, persona, plaque and step pace in Claude Code's plugin store; the only file it reads is a logo passed to `/office sign`.
+- Formerly named pixel-agents. Independent, not made by Anthropic.
+
+## Docs
+
+- [README](https://github.com/lunashirley/cli-mate/blob/main/README.md): what it shows, install, commands, privacy, FAQ, troubleshooting
+- [Install](https://github.com/lunashirley/cli-mate#install-cli-mate): terminal, in-session and desktop app
+- [FAQ](https://github.com/lunashirley/cli-mate#faq): cost, terminal support, the crew, the plaque
+
+## Optional
+
+- [Source: hooks](https://github.com/lunashirley/cli-mate/tree/main/hooks): TypeScript code hooks and the SVG drawing
+- [Guide skill](https://github.com/lunashirley/cli-mate/blob/main/skills/cli-mate/SKILL.md): the `/cli-mate` guide
+- [License](https://github.com/lunashirley/cli-mate/blob/main/LICENSE): MIT
