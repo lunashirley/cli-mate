@@ -32,7 +32,9 @@ CLI Mate opens a small pixel-art office beside your Claude chat. One of the crew
 
 ## Why I built it
 
-Bring your colleagues with you :)) No more staring at a spinner, wondering whether anything is moving.
+Bring your colleagues with you :)) Talking with AI the whole day takes away a bit of humanity, and I wanted to add it back and make everyday tasks more fun.
+
+Then I started noticing that Claude doesn't show me what is really happening in a way I can understand at a glance, without deciphering hard-to-read logs. No more staring at a spinner, wondering whether anything is moving. And knowing how long the session will likely take tells me how long I need to wait, so I can plan better. Now it's all packaged in one panel.
 
 ## What it answers
 
@@ -119,6 +121,8 @@ In the Claude desktop app, add the marketplace `lunashirley/cli-mate` under **Pl
 
 Start a new session and send any message. The office opens by itself at your first prompt, once per session. `/office` shows or hides it any time, and `/cli-mate` opens a short guide where you can ask what something in the office means.
 
+**Put your own logo on the wall.** The plaque shows the ABUGO wordmark by default, and it's easy to swap: `/office sign path/to/logo.png` puts your logo there (PNG, SVG, JPG, GIF or WebP, up to 32 KB), and `/office sign Your words` puts up to 16 characters of text instead. It stays in every session, even if the file moves. `/office sign default` brings ABUGO back.
+
 **Update:** `claude plugin marketplace update luna-mods`, then `claude plugin update cli-mate@luna-mods`, and start a new session. After an update, a one-time notice says what is new.
 
 **Uninstall:** `claude plugin uninstall cli-mate@luna-mods`, or **Plugins**, `cli-mate`, **Remove** in the desktop app.
@@ -129,7 +133,7 @@ Coming from pixel-agents? It is the same plugin under a new name: install `cli-m
 
 - `/office` shows or hides the office.
 - `/office persona` says who runs your office; `/office persona zuzka` keeps someone in every session (accents optional); `/office persona random` goes back to a new face each session.
-- `/office sign` says what the plaque shows. `/office sign path/to/logo.png` puts your logo there (PNG, SVG, JPG, GIF or WebP, up to 32 KB; it is kept, so the file can move afterwards); `/office sign Your words` puts up to 16 characters of text instead; `/office sign default` brings back the built-in one.
+- `/office sign` says what the plaque shows. `/office sign path/to/logo.png` puts your logo there (PNG, SVG, JPG, GIF or WebP, up to 32 KB; it is kept, so the file can move afterwards); `/office sign Your words` puts up to 16 characters of text instead; `/office sign default` brings back the ABUGO wordmark.
 - `/office features` lists the switches; `/office features sofa off` (or `context`, `allowance`; `on`/`off`) flips one; `/office features line 400k` (or `60%`, or `default`) moves the fresh-session line. Choices are kept across sessions.
 - `/cli-mate` opens a short guide, so you can ask what something in the office means.
 
@@ -157,9 +161,9 @@ Yes, as text: the pane lists the task line, the context and allowance readings, 
 
 A made-up crew of fifteen. The names are just a seed for the faces. Each session draws someone new for the main desk, and subagents get the others. Pin one with `/office persona <name>`.
 
-### What is on the plaque by default?
+### Can I put my own logo or text on the plaque?
 
-The ABUGO wordmark. `/office sign` replaces it with your own logo or up to 16 characters of text, in every session, and `/office sign default` brings it back.
+Yes. The plaque shows the ABUGO wordmark by default. `/office sign path/to/logo.png` swaps in your logo (PNG, SVG, JPG, GIF or WebP, up to 32 KB), `/office sign Your words` puts up to 16 characters of text there, and `/office sign default` brings ABUGO back. Your choice stays in every session.
 
 ### Can I switch parts off?
 
